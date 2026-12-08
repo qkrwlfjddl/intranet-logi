@@ -1,74 +1,94 @@
-# 인트라넷 로그인 연동
+# ✨ From Data to AI.
 
-대시보드에 **Google 계정 대신 사내 인트라넷 계정으로** 들어오게 바꾼 내용을 정리한 문서
-> 암호화 방식, 키, 내부 주소 같은 세부 사항은 보안 사항으로 기재하지 않음
-
----
-
-## 무엇이 바뀌었나
-
-```mermaid
-flowchart LR
-    subgraph before["기존"]
-        direction LR
-        U1(["👤 사용자"]) --> G["Google 계정<br>로그인"] --> D1["📊 대시보드"]
-    end
-    subgraph after["변경 후"]
-        direction LR
-        U2(["👤 사용자"]) --> I["🏢 인트라넷<br>메뉴 클릭"] --> D2["📊 대시보드<br>자동 로그인"]
-    end
-    before ~~~ after
-```
-
-| | 기존 | 변경 후 |
-|---|---|---|
-| 들어오는 길 | 대시보드 주소로 직접 접속 | 인트라넷 메뉴를 눌러서 접속 |
-| 로그인 | Google 계정으로 로그인 | 인트라넷에 로그인돼 있으면 자동 |
-| 사용자 구분 | Google 이메일 | 인트라넷 아이디 |
-| 주소를 직접 치면 | Google 로그인 화면 | "인트라넷에서 들어와 주세요" 안내 |
+### **데이터를 연결하고, 분석하고, 자동화하며 AI로 확장합니다.**
 
 ---
 
-## 어떻게 동작하나
+## 📌 Projects
 
-```mermaid
-sequenceDiagram
-    actor U as 사용자
-    participant I as 인트라넷
-    participant D as 대시보드
+\<table>
+\<tr>
+\<td align="center" width="33%">
 
-    U->>I: 메뉴 클릭
-    I->>D: 로그인한 사용자 정보를 안전하게 전달
-    D->>D: 인트라넷이 보낸 정보가 맞는지 확인
-    D->>D: 권한 표에서 이 아이디의 권한 확인
-    D-->>U: 대시보드 화면
-```
+### 📈 Business Data & AI
 
-- 인트라넷이 사용자 정보를 보내면, 대시보드는 그 정보가 인트라넷에서 온 게 맞는지 확인한 뒤 로그인시킨다.
-- 들어올 수 있는 사람과 볼 수 있는 범위는 **기존 권한 관리(사용자 관리 화면)** 를 그대로 쓴다. 등록하는 값만 이메일에서 인트라넷 아이디로 바뀌었다.
+**통합 데이터 분석 플랫폼**
+
+Data Mart · BI · AI/RAG
+
+\<a href="[https://github.com/qkrwlfjddl/Business-Data-AI-Dashboard](https://github.com/qkrwlfjddl/Business-Data-AI-Dashboard)">View →\</a>
+
+\</td>
+\<td align="center" width="33%">
+
+### ⚙️ HANA AD Automation
+
+**광고비 데이터 업로드 자동화**
+
+Excel · Streamlit · BigQuery
+
+\<a href="[https://github.com/qkrwlfjddl/hana_AD_automation](https://github.com/qkrwlfjddl/hana_AD_automation)">View →\</a>
+
+\</td>
+\<td align="center" width="33%">
+
+### 🔄 HANA → BigQuery
+
+**Airflow 기반 데이터 파이프라인**
+
+ETL · Data Engineering
+
+\<a href="[https://github.com/qkrwlfjddl/HANA-BQ-ApacheAirflow](https://github.com/qkrwlfjddl/HANA-BQ-ApacheAirflow)">View →\</a>
+
+\</td>
+\</tr>
+\<tr>
+\<td align="center" width="33%">
+
+### 📊 Marketing KPI & AI
+
+**고객 행동 · 마케팅 성과 분석**
+
+KPI · Association Analysis
+
+\<a href="[https://github.com/qkrwlfjddl/Marketing-KPI-AI-Insight](https://github.com/qkrwlfjddl/Marketing-KPI-AI-Insight)">View →\</a>
+
+\</td>
+\<td align="center" width="33%">
+
+### 🔎 Naver & Google Trends
+
+**검색 트렌드 통합 비교 분석**
+
+Naver API · Google Trends · Streamlit
+
+\<a href="[https://github.com/qkrwlfjddl/naver_google_trend](https://github.com/qkrwlfjddl/naver_google_trend)">View →\</a>
+
+\</td>
+\<td align="center" width="33%">
+
+### 🔐 Intranet Login Integration
+
+**사내 인트라넷 인증 및 권한 연동**
+
+SSO · Authentication · Access Control
+
+\<a href="[https://github.com/qkrwlfjddl/intranet-logi](https://github.com/qkrwlfjddl/intranet-logi)">View →\</a>
+
+\</td>
+\</tr>
+\</table>
+
+## 📚 Research
+
+**LMS Student Analysis & Curriculum Recommendation**
+
+🏆 **대학혁신지원사업 우수 연구 사례**
+
+\<a href="[https://github.com/qkrwlfjddl/UNIV_STD_Curriculum_Rec](https://github.com/qkrwlfjddl/UNIV_STD_Curriculum_Rec)">View →\</a>
 
 ---
 
-## 들어올 때 보이는 화면
+## 🛠️ Tech Stack
 
-```mermaid
-flowchart TD
-    S(["대시보드 열림"]) --> A{"인트라넷에서<br>들어왔나?"}
-    A -->|예| C{"권한 표에<br>등록된 아이디인가?"}
-    A -->|아니오| N["🔒 인트라넷에서<br>들어와 주세요"]
-    C -->|예| OK(["✅ 대시보드"])
-    C -->|아니오| X["⛔ 접근 권한 없음<br>관리자에게 요청"]
-```
-
----
-
-## 추가한 것
-
-| 추가한 것 | 내용 |
-|---|---|
-| 인트라넷 로그인 | 인트라넷 메뉴에서 넘어온 사용자 정보를 확인하고 자동으로 로그인 |
-| 로그인 유지 | 새로고침하거나 다시 열어도 일정 시간 동안 로그인이 풀리지 않음 |
-| 안내 화면 | 로그인 실패 · 로그아웃 · 직접 접속했을 때 "인트라넷으로 다시 들어가기" 버튼 |
-| 접속 기록 칸 | 부서, 로그인 방식(인트라넷 / Google), 실패 이유 등을 접속 기록에 같이 남김 |
-| 로그인 방식 전환 | 설정 하나로 인트라넷 / Google 로그인을 바꿀 수 있음 (기존 Google 로그인도 그대로 남아 있음) |
-| 테스트 | 가짜 사용자 정보로 로그인 확인 과정을 점검하는 테스트 |
+\<table> \<tr> \<th>🔧 Language\</th> \<th>🗄️ Data\</th> \<th>☁️ Pipeline · Deploy\</th> \<th>📊 App · AI\</th> \</tr> \<tr> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat\&logo=python\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white](https://img.shields.io/badge/SQL-4479A1?style=flat\&logo=postgresql\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white](https://img.shields.io/badge/pandas-150458?style=flat\&logo=pandas\&logoColor=white)"> \</td> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/BigQuery-669DF6?style=flat&logo=googlebigquery&logoColor=white](https://img.shields.io/badge/BigQuery-669DF6?style=flat\&logo=googlebigquery\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/GA4%20→%20BigQuery-E37400?style=flat&logo=googleanalytics&logoColor=white](https://img.shields.io/badge/GA4%20→%20BigQuery-E37400?style=flat\&logo=googleanalytics\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/SAP%20HANA-0FAAFF?style=flat&logo=sap&logoColor=white](https://img.shields.io/badge/SAP%20HANA-0FAAFF?style=flat\&logo=sap\&logoColor=white)"> \</td> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat&logo=apacheairflow&logoColor=white](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat\&logo=apacheairflow\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Cloud%20Run-4285F4?style=flat&logo=googlecloud&logoColor=white](https://img.shields.io/badge/Cloud%20Run-4285F4?style=flat\&logo=googlecloud\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-2496ED?style=flat\&logo=docker\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Cloud%20Build-4285F4?style=flat&logo=googlecloud&logoColor=white](https://img.shields.io/badge/Cloud%20Build-4285F4?style=flat\&logo=googlecloud\&logoColor=white)"> \</td> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat\&logo=streamlit\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Vertex%20AI-4285F4?style=flat&logo=googlecloud&logoColor=white](https://img.shields.io/badge/Vertex%20AI-4285F4?style=flat\&logo=googlecloud\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Gemini-8E75B2?style=flat&logo=googlegemini&logoColor=white](https://img.shields.io/badge/Gemini-8E75B2?style=flat\&logo=googlegemini\&logoColor=white)"> \</td> \</tr> \</table>
