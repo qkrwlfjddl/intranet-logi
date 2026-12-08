@@ -1,94 +1,202 @@
-# ✨ From Data to AI.
+# 사내 인트라넷 SSO 연동 설계서
 
-### **데이터를 연결하고, 분석하고, 자동화하며 AI로 확장합니다.**
+| 항목 | 내용 |
+|---|---|
+| 문서 유형 | 기능 변경 설계 / 운영 안내 |
+| 대상 시스템 | 대시보드 |
+| 변경 영역 | 사용자 인증(Authentication), 세션 관리, 접속 감사 로그 |
+| 작성자 | |
+| 작성일 / 버전 | / v1.0 |
 
----
-
-## 📌 Projects
-
-\<table>
-\<tr>
-\<td align="center" width="33%">
-
-### 📈 Business Data & AI
-
-**통합 데이터 분석 플랫폼**
-
-Data Mart · BI · AI/RAG
-
-\<a href="[https://github.com/qkrwlfjddl/Business-Data-AI-Dashboard](https://github.com/qkrwlfjddl/Business-Data-AI-Dashboard)">View →\</a>
-
-\</td>
-\<td align="center" width="33%">
-
-### ⚙️ HANA AD Automation
-
-**광고비 데이터 업로드 자동화**
-
-Excel · Streamlit · BigQuery
-
-\<a href="[https://github.com/qkrwlfjddl/hana_AD_automation](https://github.com/qkrwlfjddl/hana_AD_automation)">View →\</a>
-
-\</td>
-\<td align="center" width="33%">
-
-### 🔄 HANA → BigQuery
-
-**Airflow 기반 데이터 파이프라인**
-
-ETL · Data Engineering
-
-\<a href="[https://github.com/qkrwlfjddl/HANA-BQ-ApacheAirflow](https://github.com/qkrwlfjddl/HANA-BQ-ApacheAirflow)">View →\</a>
-
-\</td>
-\</tr>
-\<tr>
-\<td align="center" width="33%">
-
-### 📊 Marketing KPI & AI
-
-**고객 행동 · 마케팅 성과 분석**
-
-KPI · Association Analysis
-
-\<a href="[https://github.com/qkrwlfjddl/Marketing-KPI-AI-Insight](https://github.com/qkrwlfjddl/Marketing-KPI-AI-Insight)">View →\</a>
-
-\</td>
-\<td align="center" width="33%">
-
-### 🔎 Naver & Google Trends
-
-**검색 트렌드 통합 비교 분석**
-
-Naver API · Google Trends · Streamlit
-
-\<a href="[https://github.com/qkrwlfjddl/naver_google_trend](https://github.com/qkrwlfjddl/naver_google_trend)">View →\</a>
-
-\</td>
-\<td align="center" width="33%">
-
-### 🔐 Intranet Login Integration
-
-**사내 인트라넷 인증 및 권한 연동**
-
-SSO · Authentication · Access Control
-
-\<a href="[https://github.com/qkrwlfjddl/intranet-logi](https://github.com/qkrwlfjddl/intranet-logi)">View →\</a>
-
-\</td>
-\</tr>
-\</table>
-
-## 📚 Research
-
-**LMS Student Analysis & Curriculum Recommendation**
-
-🏆 **대학혁신지원사업 우수 연구 사례**
-
-\<a href="[https://github.com/qkrwlfjddl/UNIV_STD_Curriculum_Rec](https://github.com/qkrwlfjddl/UNIV_STD_Curriculum_Rec)">View →\</a>
+> **보안 고지**: 암호화 방식, 키, 내부 주소 등 인증 체계의 세부 구현은 보안 사항이므로 이 문서에 기재하지 않습니다. 필요하면 담당자에게 별도로 요청하세요.
 
 ---
 
-## 🛠️ Tech Stack
+## 1. 개요
 
-\<table> \<tr> \<th>🔧 Language\</th> \<th>🗄️ Data\</th> \<th>☁️ Pipeline · Deploy\</th> \<th>📊 App · AI\</th> \</tr> \<tr> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat\&logo=python\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white](https://img.shields.io/badge/SQL-4479A1?style=flat\&logo=postgresql\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/pandas-150458?style=flat&logo=pandas&logoColor=white](https://img.shields.io/badge/pandas-150458?style=flat\&logo=pandas\&logoColor=white)"> \</td> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/BigQuery-669DF6?style=flat&logo=googlebigquery&logoColor=white](https://img.shields.io/badge/BigQuery-669DF6?style=flat\&logo=googlebigquery\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/GA4%20→%20BigQuery-E37400?style=flat&logo=googleanalytics&logoColor=white](https://img.shields.io/badge/GA4%20→%20BigQuery-E37400?style=flat\&logo=googleanalytics\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/SAP%20HANA-0FAAFF?style=flat&logo=sap&logoColor=white](https://img.shields.io/badge/SAP%20HANA-0FAAFF?style=flat\&logo=sap\&logoColor=white)"> \</td> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat&logo=apacheairflow&logoColor=white](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat\&logo=apacheairflow\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Cloud%20Run-4285F4?style=flat&logo=googlecloud&logoColor=white](https://img.shields.io/badge/Cloud%20Run-4285F4?style=flat\&logo=googlecloud\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-2496ED?style=flat\&logo=docker\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Cloud%20Build-4285F4?style=flat&logo=googlecloud&logoColor=white](https://img.shields.io/badge/Cloud%20Build-4285F4?style=flat\&logo=googlecloud\&logoColor=white)"> \</td> \<td align="center" valign="top"> \<img src="[https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat\&logo=streamlit\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Vertex%20AI-4285F4?style=flat&logo=googlecloud&logoColor=white](https://img.shields.io/badge/Vertex%20AI-4285F4?style=flat\&logo=googlecloud\&logoColor=white)">\<br> \<img src="[https://img.shields.io/badge/Gemini-8E75B2?style=flat&logo=googlegemini&logoColor=white](https://img.shields.io/badge/Gemini-8E75B2?style=flat\&logo=googlegemini\&logoColor=white)"> \</td> \</tr> \</table>
+### 1.1 배경
+기존 대시보드는 사용자가 **Google 계정**으로 직접 로그인하는 구조였습니다. 이 방식에는 아래 한계가 있었습니다.
+
+- 사내 계정 체계(인트라넷)와 대시보드 계정이 따로 관리됨
+- 사용자가 사내 시스템과 별도로 로그인을 한 번 더 해야 함
+- 사용자를 인트라넷 아이디가 아닌 개인 이메일 기준으로 구분함
+
+### 1.2 목적
+대시보드 인증을 **사내 인트라넷 계정 기반 SSO(Single Sign-On)** 로 바꿉니다. 이를 통해 다음을 달성합니다.
+
+1. **접근 경로 일원화**: 인트라넷을 유일한 진입점으로 사용
+2. **사용자 경험 개선**: 인트라넷에 로그인한 상태라면 추가 로그인 없이 바로 접속
+3. **식별 체계 통일**: 사용자 식별자를 인트라넷 아이디로 통일
+
+### 1.3 변경 요약
+
+```mermaid
+flowchart LR
+    subgraph before["AS-IS · Google 인증"]
+        direction LR
+        U1(["👤 사용자"]) --> G["🔑 Google 계정<br>로그인"] --> D1["📊 대시보드"]
+    end
+    subgraph after["TO-BE · 인트라넷 SSO"]
+        direction LR
+        U2(["👤 사용자"]) --> I["🏢 인트라넷<br>메뉴 진입"] --> D2["📊 대시보드<br>자동 로그인"]
+    end
+    before ~~~ after
+```
+
+| 구분 | AS-IS | TO-BE |
+|---|---|---|
+| 진입 경로 | 대시보드 URL 직접 접속 | 인트라넷 메뉴를 통한 접속 |
+| 인증 방식 | Google 계정 로그인 | 인트라넷 세션 기반 자동 로그인(SSO) |
+| 사용자 식별자 | Google 이메일 | 인트라넷 아이디 |
+| URL 직접 접속 시 | Google 로그인 화면 | 인트라넷 진입 안내 화면 |
+| 권한 관리 | 사용자 관리 화면 | 사용자 관리 화면 (변경 없음, 등록 값만 아이디로 변경) |
+
+---
+
+## 2. 인증 아키텍처
+
+### 2.1 인증 흐름 (Sequence)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as 사용자
+    participant I as 인트라넷
+    participant D as 대시보드
+    participant P as 권한 관리
+
+    U->>I: 대시보드 메뉴 클릭
+    I->>D: 인증된 사용자 정보 전달 (보호된 방식)
+    D->>D: 발신처·무결성 검증
+    alt 검증 실패
+        D-->>U: 🔒 인증 실패 안내
+    else 검증 성공
+        D->>P: 인트라넷 아이디로 권한 조회
+        alt 미등록 사용자
+            P-->>D: 권한 없음
+            D-->>U: ⛔ 접근 권한 없음
+        else 등록 사용자
+            P-->>D: 권한 범위 반환
+            D->>D: 세션 발급
+            D-->>U: ✅ 대시보드 화면
+        end
+    end
+```
+
+### 2.2 핵심 원칙
+
+| 원칙 | 설명 |
+|---|---|
+| **신뢰 검증 (Trust Verification)** | 인트라넷이 보낸 사용자 정보는 출처와 위·변조 여부를 확인한 뒤에만 받아들임 |
+| **인가 분리 (AuthN / AuthZ 분리)** | "누구인가"는 인트라넷이 판단하고, "무엇을 볼 수 있는가"는 대시보드의 기존 권한 체계가 판단함 |
+| **기존 자산 재사용** | 권한 관리 화면과 권한 테이블을 그대로 쓰며, 식별자만 바꿈 |
+| **가역성 (Reversibility)** | 설정 하나로 기존 Google 인증으로 즉시 되돌릴 수 있음 |
+
+---
+
+## 3. 접근 제어 정책
+
+### 3.1 진입 분기 (Decision Flow)
+
+```mermaid
+flowchart TD
+    S(["🌐 대시보드 요청"]) --> A{"인트라넷 경유<br>요청인가?"}
+    A -->|아니오| N["🔒 진입 안내<br>'인트라넷에서 들어와 주세요'"]
+    A -->|예| V{"사용자 정보<br>검증 통과?"}
+    V -->|아니오| F["⚠️ 인증 실패 안내"]
+    V -->|예| C{"권한 테이블에<br>등록된 아이디인가?"}
+    C -->|아니오| X["⛔ 접근 권한 없음<br>관리자에게 권한 요청"]
+    C -->|예| OK(["✅ 대시보드 진입"])
+
+    N & F --> R["↩️ 인트라넷으로 다시 들어가기"]
+
+    style OK fill:#d4edda,stroke:#28a745
+    style X fill:#f8d7da,stroke:#dc3545
+    style N fill:#fff3cd,stroke:#ffc107
+    style F fill:#fff3cd,stroke:#ffc107
+```
+
+### 3.2 화면별 정책
+
+| 상황 | 사용자에게 보이는 화면 | 후속 동작 |
+|---|---|---|
+| 정상 진입 + 등록 사용자 | 대시보드 | 권한 범위 안에서 조회 |
+| 정상 진입 + 미등록 사용자 | 접근 권한 없음 | 관리자에게 권한 요청 |
+| 검증 실패 | 인증 실패 안내 | 인트라넷으로 다시 진입 |
+| URL 직접 접속 | 인트라넷 진입 안내 | 인트라넷으로 다시 진입 |
+| 로그아웃 | 로그아웃 안내 | 인트라넷으로 다시 진입 |
+
+---
+
+## 4. 구성 요소
+
+| 구성 요소 | 역할 | 비고 |
+|---|---|---|
+| **SSO 인증 모듈** | 인트라넷에서 넘어온 사용자 정보를 검증하고 자동 로그인 처리 | 신규 |
+| **세션 관리** | 새로고침하거나 다시 열어도 정해진 시간 동안 로그인 유지 | 신규 |
+| **안내 화면** | 로그인 실패, 로그아웃, 직접 접속 시 "인트라넷으로 다시 들어가기" 버튼 제공 | 신규 |
+| **접속 감사 로그 확장** | 부서, 인증 방식(인트라넷 / Google), 실패 사유를 함께 기록 | 기존 로그에 칸 추가 |
+| **인증 방식 전환 설정** | 설정 값 하나로 인트라넷 / Google 인증 전환 | 기존 Google 로그인 유지 |
+| **자동화 테스트** | 가짜 사용자 정보로 검증·로그인 과정을 점검 | 신규 |
+
+---
+
+## 5. 감사 및 추적성 (Auditability)
+
+접속 기록에 아래 칸을 추가해 **누가, 어느 부서에서, 어떤 방식으로, 왜 실패했는지** 추적할 수 있게 했습니다.
+
+| 칸 | 용도 |
+|---|---|
+| 부서 | 부서별 이용 현황 파악 |
+| 인증 방식 | 인트라넷 / Google 구분, 전환 기간 모니터링 |
+| 실패 사유 | 검증 실패, 미등록 사용자 등 원인별 장애 분석 |
+
+---
+
+## 6. 운영 및 전환 계획
+
+### 6.1 인증 방식 전환
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    Google: Google 인증 (기존)
+    Intranet: 인트라넷 SSO (신규)
+    Google --> Intranet: 설정 전환
+    Intranet --> Google: 롤백 (설정 원복)
+```
+
+- **전환**: 설정 값을 바꾸는 것만으로 적용되며, 코드 배포가 필요 없습니다.
+- **롤백**: 문제가 생기면 같은 설정을 되돌려 기존 Google 인증으로 바로 복귀합니다.
+
+### 6.2 전환 시 확인 사항
+
+- [ ] 권한 관리 화면의 등록 값을 이메일에서 인트라넷 아이디로 갱신
+- [ ] 인트라넷 메뉴에 대시보드 진입 링크 등록
+- [ ] 사용자 대상 진입 경로 변경 공지
+- [ ] 전환 직후 접속 로그의 실패 사유 모니터링
+
+---
+
+## 7. 품질 보증
+
+| 테스트 항목 | 검증 내용 |
+|---|---|
+| 정상 로그인 | 올바른 사용자 정보로 진입 시 로그인 성공 |
+| 위·변조 차단 | 변조되었거나 출처가 맞지 않는 정보는 거부 |
+| 미등록 사용자 | 권한 테이블에 없는 아이디는 접근 차단 |
+| 직접 접속 | 인트라넷을 거치지 않은 요청은 안내 화면으로 이동 |
+
+> 모든 테스트는 **가짜 사용자 정보**로 수행하며, 실제 사용자 데이터는 쓰지 않습니다.
+
+---
+
+## 부록. 용어 정리
+
+| 용어 | 의미 |
+|---|---|
+| SSO | 한 번의 로그인으로 여러 시스템을 이용하는 방식 |
+| 인증 (AuthN) | 사용자가 누구인지 확인하는 과정 |
+| 인가 (AuthZ) | 확인된 사용자가 무엇을 볼 수 있는지 정하는 과정 |
+| 세션 | 로그인 상태를 일정 시간 유지하는 정보 |
+| 롤백 | 변경 이전 상태로 되돌리는 것 |
